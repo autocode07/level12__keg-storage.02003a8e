@@ -72,8 +72,9 @@ class LocalFSStorage(base.InternalLinksStorageBackend):
         return path.is_file() and not path.is_symlink()
 
     def _validate_path(self, path: str):
-        if any(c in self.disallowed_path_chars for c in path):
-            raise ValueError('Unsupported characters in path')
+        """TODO: Implement this function"""
+        if any(char in self.disallowed_path_chars for char in path):
+            raise LocalFSError('Invalid path: contains disallowed characters')
 
     def list(self, path: str) -> List[base.ListEntry]:
         self._validate_path(path)
