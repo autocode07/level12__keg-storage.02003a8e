@@ -236,18 +236,6 @@ class S3Storage(StorageBackend):
     def _create_writer(self, path):
         return S3Writer(self.bucket, path, self.client)
 
-    def open(self, path: str, mode: typing.Union[FileMode, str]):
-        mode = FileMode.as_mode(mode)
-
-        if mode & FileMode.read and mode & FileMode.write:
-            raise NotImplementedError('Read+write mode not supported by the S3 backend')
-        elif mode & FileMode.read:
-            return self._create_reader(path)
-        elif mode & FileMode.write:
-            return self._create_writer(path)
-        else:
-            raise ValueError('Unsupported mode. Accepted modes are FileMode.read or FileMode.write')
-
     def copy(self, current_file, new_file):
         self.client.copy_object(
             CopySource={
