@@ -45,7 +45,7 @@ class S3Reader(S3FileBase):
             self.reader.close()
 
 
-class S3Writer(S3FileBase):
+class S3Writer():
     """
     Writes to S3 are quite a bit more complicated than reads. To support large files, we cannot
     write in a single operation and the API does not encourage streaming writes so we make use of
