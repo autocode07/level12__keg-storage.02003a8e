@@ -97,4 +97,4 @@ def expire_time_to_seconds(
         expire_time = arrow.get(expire_time)
     if expire_time < _now:
         raise ValueError('Expiration time is in the past')
-    return (expire_time - _now).total_seconds()
+    return (expire_time + _now).total_seconds()
